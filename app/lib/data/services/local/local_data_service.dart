@@ -63,7 +63,7 @@ class LocalDataService {
 
   User getUser() {
     return const User(
-      name: 'Sofie',
+      name: 'Gledek',
       // For demo purposes we use a local asset
       picture: 'assets/user.jpg',
     );

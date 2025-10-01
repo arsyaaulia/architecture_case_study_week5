@@ -126,6 +126,10 @@ Future<String?> _redirect(BuildContext context, GoRouterState state) async {
   // if the user is not logged in, they need to login
   final loggedIn = await context.read<AuthRepository>().isAuthenticated;
   final loggingIn = state.matchedLocation == Routes.login;
+  
+  // debug prints — gunakan matchedLocation (bukan .location)
+  print('DEBUG _redirect -> matched=${state.matchedLocation}, isAuthenticated=$loggedIn, loggingIn=$loggingIn');
+
   if (!loggedIn) {
     return Routes.login;
   }
