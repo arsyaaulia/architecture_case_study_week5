@@ -100,7 +100,9 @@ List<SingleChildWidget> get providersRemote {
 /// The user is always logged in.
 List<SingleChildWidget> get providersLocal {
   return [
-    ChangeNotifierProvider.value(value: AuthRepositoryDev() as AuthRepository),
+    ChangeNotifierProvider<AuthRepository>(
+      create: (context) => AuthRepositoryDev(),
+    ),
     Provider.value(value: LocalDataService()),
     Provider(
       create: (context) =>
